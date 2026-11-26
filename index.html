@@ -28,8 +28,17 @@
         document.body.innerHTML = "<p>PR Tour relay: this page only works inside the PR Tour extension.</p>";
       }
 
+      // ?debug=1 reports every message the relay sees to the parent.
+      const debug = new URLSearchParams(location.search).has("debug");
+
       addEventListener("message", (e) => {
         if (!allowedParent || !allowedSrc) return;
+        if (debug) {
+          parent.postMessage({
+            type: "RELAY_DEBUG",
+            data: { origin: e.origin, fromParent: e.source === parent, fromFrame: e.source === frame.contentWindow, msgType: e.data?.type ?? typeof e.data },
+          }, parentOrigin);
+        }
         if (e.source === parent && e.origin === parentOrigin) {
           frame.contentWindow.postMessage(e.data, FIGMA);
         } else if (e.source === frame.contentWindow && e.origin === FIGMA) {
