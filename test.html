@@ -7,9 +7,8 @@
     <pre id="log"></pre>
     <script>
       const p = new URLSearchParams(location.search);
-      const src = new URL("https://embed.figma.com/proto/nrPSsILSYjesyc5UHjYYa4");
-      src.searchParams.set("node-id", "5-3");
-      src.searchParams.set("starting-point-node-id", "5:3");
+      const src = new URL(`https://embed.figma.com/proto/${p.get("file") ?? "nrPSsILSYjesyc5UHjYYa4"}`);
+      if (p.get("node")) src.searchParams.set("node-id", p.get("node"));
       src.searchParams.set("embed-host", "pr-tour");
       src.searchParams.set("client-id", p.get("client-id") ?? "");
       document.getElementById("f").src = src;
