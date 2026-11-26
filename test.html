@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Temporary: checks Embed API events with this origin as the top-level page. -->
+<html>
+  <head><meta charset="utf-8" /><title>Embed API test</title></head>
+  <body style="margin:0;font:13px monospace;background:#0d1117;color:#ddd">
+    <iframe id="f" style="width:480px;height:360px;border:0;display:block" allowfullscreen></iframe>
+    <pre id="log"></pre>
+    <script>
+      const p = new URLSearchParams(location.search);
+      const src = new URL("https://embed.figma.com/proto/nrPSsILSYjesyc5UHjYYa4");
+      src.searchParams.set("node-id", "5-3");
+      src.searchParams.set("starting-point-node-id", "5:3");
+      src.searchParams.set("embed-host", "pr-tour");
+      src.searchParams.set("client-id", p.get("client-id") ?? "");
+      document.getElementById("f").src = src;
+      window.__events = [];
+      addEventListener("message", (e) => {
+        __events.push({ origin: e.origin, type: e.data?.type, node: e.data?.data?.presentedNodeId });
+        document.getElementById("log").textContent = JSON.stringify(__events, null, 1);
+      });
+    </script>
+  </body>
+</html>
